@@ -11,23 +11,31 @@ Features:
 * Includes WiFiManager for easy configuration and WiFi configuration.
 * Communicates via MQTT.
 * Remote maneuvering of relay.
-* Supports a number of Wemos shields:
-** Reads temperature and humidity from an attached sensor.
-** 8x8 LED Matrix shield
-** DHT11 shield
-** 2815 LED shield
-** Button shield
-** OLED shield
+* Supports a number of Wemos shields, [see] [Hardware support]
+
 
 Runs on this harware:
 https://www.itead.cc/wiki/Sonoff_TH_10/16
 
+## Hardware support
+
+
+
+ GPIO | Dx  | BMP180 | Button | 2812LED | Relay | DHT12 | AM2302 | DHT11 | Matrix | OLED
+ ----:| --- | ------ | ------ | ------- | ----- | ----- | ------ | ----- | ------ | ----
+ I2A  |     |  0x77  |        |         |       |  0xB8 |        |       |        | 0x3C
+  13  | D7  |        |        |         |       |       |        |       |   DIN  |      
+  14  | D5  |        |        |         |       |       |        |       |   CLK  |       
+   5  | D1  |  SCL   |        |         |   X   |  SCL  |        |       |        |  SCL
+   4  | D2  |    SDA |        |    X    |       |  SDA  |        |       |        |  SDA
+   2  | D4  |        |        |         |       |       |     X  |    X  |        |      
+   0  | D3  |        |    X   |         |       |       |        |       |        |      
 
 
 ## Flashing
 
 Flashed in Arduino IDE with these parameters:
-* Board:       Generic ESP8266 Module
+* Board:       Wemos D1 & R2 mini
 * Flash size:  4M (1M SPIFFS)
 
 If flashing OTA, select the port corresponding to the device you want to flash. When uploading enter the password "UPDATE_PW" when requested to.  
@@ -72,6 +80,13 @@ Acceptable payloads are: 0, off, 1, on, X, toggle, S, and status.
 #### action/{groupid}/relay
 Enables MQTT messages to turn on, turn off, toggle or query status of all relays with the same groupid.  
 Acceptable payloads are: 0, off, 1, on, X, toggle, S, and status.
+
+#### action/{unitid}/matrix
+Enables MQTT messages to control the Matrix shield.  
+An empty message clears the LED matrix.
+The matrix contains 8x8 LEDs and each LED is addressed with two characters in the message, "00" represents the lower left LED and "77" the upper right. The message must be a number of character pairs representing pixels.
+"0011223344556677" will light a diagonal line across the display.
+"0010203040506070" a line at the bottom of the display and so on.
 
 ### Published topics
 
