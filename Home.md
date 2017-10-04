@@ -1,6 +1,6 @@
 # Welcome to the ESP8266-Wemos-Shields wiki!
 
-Firmware to use a Sonoff TH10/16 device as a remote relay and temp/humidity sensor with MQTT and WiFi capabilities.
+Firmware for a Wemos d1 mini device using Wemos shields with MQTT and WiFi capabilities.
 
 !!! WORK IN PROGRESS !!!
 
