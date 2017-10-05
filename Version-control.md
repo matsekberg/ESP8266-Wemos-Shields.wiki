@@ -2,6 +2,8 @@
 
 ### Cloning
 
+Clone the repo and clone a detached version of the submodule(s):
+
     git clone --recursive https://github.com/matsekberg/ESP8266-Wemos-Shields.git
 
 ### Updating support submodule
