@@ -19,20 +19,23 @@ Wemos d1 mini @ https://www.wemos.cc
 
 ## Hardware support
 
-These are the shields supported an what pins they use. Not all combinations are allowed due to conflicting pin usage.  
+These are the shields supported and what pins they use.   
+Not all combinations are allowed due to conflicting pin usage.
 For example the 2812LED and/or Relay shields cannot be used while any of the I2C shields are used.
 AM2302 cannot be used in combination with DHT11.
 
-
  GPIO | Dx  | BMP180 | Button | 2812LED | Relay | DHT12 | AM2302 | DHT11 | Matrix | OLED
  ----:| --- | ------ | ------ | ------- | ----- | ----- | ------ | ----- | ------ | ----
- I2A  |     |  0x77  |        |         |       |  0xB8 |        |       |        | 0x3C
+ I2A-addr |     |  0x77  |        |         |       |  0xB8 |        |       |        | 0x3C
   13  | D7  |        |        |         |       |       |        |       |   DIN  |      
   14  | D5  |        |        |         |       |       |        |       |   CLK  |       
    5  | D1  |  SCL   |        |         |   X   |  SCL  |        |       |        |  SCL
    4  | D2  |  SDA   |        |    X    |       |  SDA  |        |       |        |  SDA
    2  | D4  |        |        |         |       |       |     X  |    X  |        |      
    0  | D3  |        |    X   |         |       |       |        |       |        |      
+
+More HW to come:
+* PN532 NFC/RFID 
 
 ## Flashing
 
