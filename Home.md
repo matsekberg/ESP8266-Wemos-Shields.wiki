@@ -15,7 +15,7 @@ Features:
 
 
 Runs on this harware:
-https://www.itead.cc/wiki/Sonoff_TH_10/16
+Wwemos d1 mini @ https://www.wemos.cc
 
 ## Hardware support
 
@@ -27,10 +27,12 @@ https://www.itead.cc/wiki/Sonoff_TH_10/16
   13  | D7  |        |        |         |       |       |        |       |   DIN  |      
   14  | D5  |        |        |         |       |       |        |       |   CLK  |       
    5  | D1  |  SCL   |        |         |   X   |  SCL  |        |       |        |  SCL
-   4  | D2  |    SDA |        |    X    |       |  SDA  |        |       |        |  SDA
+   4  | D2  |  SDA   |        |    X    |       |  SDA  |        |       |        |  SDA
    2  | D4  |        |        |         |       |       |     X  |    X  |        |      
    0  | D3  |        |    X   |         |       |       |        |       |        |      
 
+Not all combinations of shields can be used simultaneously. For example the 2812LED and/or Relay shields cannot be used while any of the I2C shields are used.
+AM2302 cannot be used in combination with DHT11.
 
 ## Flashing
 
