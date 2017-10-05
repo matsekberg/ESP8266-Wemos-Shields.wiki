@@ -15,10 +15,13 @@ Features:
 
 
 Runs on this harware:
-Wwemos d1 mini @ https://www.wemos.cc
+Wemos d1 mini @ https://www.wemos.cc
 
 ## Hardware support
 
+These are the shields supported an what pins they use. Not all combinations are allowed due to conflicting pin usage.  
+For example the 2812LED and/or Relay shields cannot be used while any of the I2C shields are used.
+AM2302 cannot be used in combination with DHT11.
 
 
  GPIO | Dx  | BMP180 | Button | 2812LED | Relay | DHT12 | AM2302 | DHT11 | Matrix | OLED
@@ -30,9 +33,6 @@ Wwemos d1 mini @ https://www.wemos.cc
    4  | D2  |  SDA   |        |    X    |       |  SDA  |        |       |        |  SDA
    2  | D4  |        |        |         |       |       |     X  |    X  |        |      
    0  | D3  |        |    X   |         |       |       |        |       |        |      
-
-Not all combinations of shields can be used simultaneously. For example the 2812LED and/or Relay shields cannot be used while any of the I2C shields are used.
-AM2302 cannot be used in combination with DHT11.
 
 ## Flashing
 
